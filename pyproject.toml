@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jigsaws-kinclust"
+version = "0.1.0"
+description = "Label-free clustering of JIGSAWS robotic kinematics: experience-aligned structure and cross-task surgeon profiles."
+readme = "README.md"
+requires-python = ">=3.12"
+# Paper environment: Python 3.12.9, PyTorch 2.10.0, scikit-learn 1.8.0.
+dependencies = [
+    "torch==2.10.0",
+    "scikit-learn==1.8.0",
+    "numpy",
+    "pandas",
+    "scipy",
+    "h5py",
+    "umap-learn",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib", "pillow", "python-pptx"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
